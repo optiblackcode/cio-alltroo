@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiBlack - Alltroo Migration Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .tab.active {
+            background: #3498db;
+            color: white;
+            border-bottom: 3px solid #2980b9;
+        }
+
+        .content {
+            padding: 3rem;
+            min-height: 70vh;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(116, 185, 255, 0.3);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .metric-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+
+        .phase-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            border-color: #3498db;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .phase-title {
+            color: #3498db;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .cta-button {
+            background: white;
+            color: #fd79a8;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .subsection-title {
+            color: #3498db;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .price-highlight {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+
+        .info-box {
+            background: #e7f5ff;
+            border-left: 4px solid #339af0;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: center;
+            }
+        }
+
+        @media print {
+            .tabs, .floating-button, .progress-container { display: none !important; }
+            .content-section { display: block !important; page-break-after: always; }
+            .content { padding: 1rem !important; }
+            body { background: white !important; }
+            .container { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 OptiBlack Migration Proposal</h1>
+            <p>Alltroo: Klaviyo to Customer.io Migration</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('overview', this)">📋 Overview</button>
+            <button class="tab" onclick="showSection('what-we-do', this)">🔧 What We'll Do</button>
+            <button class="tab" onclick="showSection('timeline', this)">⏰ Timeline</button>
+            <button class="tab" onclick="showSection('budget', this)">💰 Budget</button>
+            <button class="tab" onclick="showSection('why-us', this)">⭐ Why OptiBlack</button>
+            <button class="tab" onclick="showSection('next-steps', this)">✅ Next Steps</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="content-section active" id="overview">
+                <h2 class="section-title">📋 Project Overview</h2>
+                
+                <div class="highlight-box">
+                    <h3>🎯 Growing the Game of Giving</h3>
+                    <p style="font-size: 1.1rem;">Complete migration from Klaviyo to Customer.io for Alltroo's donation platform, ensuring seamless multichannel engagement and enhanced revenue attribution.</p>
+                </div>
+
+                <div class="subsection-title">📊 Current State</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-number">1M</span>
+                        <div>Active Contacts</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">17</span>
+                        <div>Klaviyo Flows</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">2</span>
+                        <div>Channels (Email + SMS)</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">Multiple</span>
+                        <div>Custom Forms</div>
+                    </div>
+                </div>
+
+                <div class="subsection-title">🔑 Critical Requirements</div>
+                <ul>
+                    <li><strong>💰 Revenue Attribution:</strong> Top KPI - Clear visibility into email and SMS performance</li>
+                    <li><strong>🏆 Rally Data:</strong> User-entered rally names and participation tracking</li>
+                    <li><strong>💵 Donation Amounts:</strong> Complete transaction value tracking</li>
+                    <li><strong>📱 Source Attribution:</strong> Instagram ad tracking preservation</li>
+                    <li><strong>🛒 WooCommerce:</strong> Seamless integration with WordPress/WooCommerce</li>
+                    <li><strong>🌡️ Domain Warming:</strong> Deliverability optimization critical for launch</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>🎯 Migration Goal:</strong> Zero disruption to donor engagement while unlocking Customer.io's advanced capabilities including new Goal Tracking features, Data Warehouse sync, and enhanced revenue attribution.
+                </div>
+            </div>
+
+            <!-- What We'll Do Section -->
+            <div class="content-section" id="what-we-do">
+                <h2 class="section-title">🔧 What We'll Do</h2>
+
+                <div class="phase-card">
+                    <div class="phase-title">📧 Contact & Profile Migration</div>
+                    <ul>
+                        <li><strong>1M Contacts:</strong> Phased migration (600K priority + 400K remaining)</li>
+                        <li><strong>Custom Attributes:</strong> Rally names, donation amounts, source attribution (Instagram ads)</li>
+                        <li><strong>Segmentation:</strong> All existing segments recreated and optimized</li>
+                        <li><strong>Historical Data:</strong> Donation history and engagement data preserved</li>
+                        <li><strong>SMS Opt-ins:</strong> Complete compliance and opt-in status migration</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🎯 Campaign & Flow Migration</div>
+                    <ul>
+                        <li><strong>All 17 Flows:</strong> Complete recreation of Klaviyo flows in Customer.io</li>
+                        <li><strong>Priority Flows (Week 1-2):</strong> 5-7 critical flows including welcome, abandoned donation, rally launches</li>
+                        <li><strong>Custom Logic:</strong> Rally-specific flows and donor journey optimization</li>
+                        <li><strong>SMS Flows:</strong> Time-sensitive notifications and engagement</li>
+                        <li><strong>Multichannel Orchestration:</strong> Coordinated email and SMS journeys</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🔗 Integrations & Setup</div>
+                    <ul>
+                        <li><strong>WooCommerce Webhooks:</strong> Order creation, donations, abandoned carts, custom events</li>
+                        <li><strong>Form Integrations:</strong> Jotform, Typeform, Formstack, WordPress forms, and 5+ more platforms</li>
+                        <li><strong>Domain Authentication:</strong> SPF, DKIM, DMARC configuration</li>
+                        <li><strong>Domain Warming:</strong> 10-14 day compressed schedule with gradual ramp</li>
+                        <li><strong>SMS Setup:</strong> Number provisioning, compliance (TCPA), carrier registration</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">💰 Revenue Attribution Implementation</div>
+                    <div class="info-box">
+                        <strong>Three-Pronged Approach for Your Top KPI:</strong>
+                    </div>
+                    <ul>
+                        <li><strong>1. UTM Parameter Strategy:</strong> Standardized tracking for all campaigns, rally-specific parameters, Instagram ad attribution</li>
+                        <li><strong>2. Data Warehouse Sync:</strong> Full message activity export to BI tools, custom event tracking, historical analysis</li>
+                        <li><strong>3. Goal Tracking (NEW!):</strong> Customer.io's new features - donation goals, conversion funnels, attribution modeling</li>
+                        <li><strong>Custom Dashboard:</strong> Real-time revenue tracking by channel, rally, and campaign</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">✅ Testing & Quality Assurance</div>
+                    <ul>
+                        <li><strong>End-to-End Testing:</strong> All 17 flows validated across user segments</li>
+                        <li><strong>Integration Validation:</strong> WooCommerce webhooks, form submissions, event tracking</li>
+                        <li><strong>Revenue Attribution Testing:</strong> UTM tracking, goal accuracy, dashboard validation</li>
+                        <li><strong>Deliverability Monitoring:</strong> Inbox placement, spam scores, SMS delivery</li>
+                        <li><strong>Data Accuracy:</strong> 100% validation of all custom attributes</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🚀 Launch & Support</div>
+                    <ul>
+                        <li><strong>Phased Rollout:</strong> Progressive launch (25% → 50% → 75% → 100%)</li>
+                        <li><strong>Real-time Monitoring:</strong> Performance tracking throughout launch</li>
+                        <li><strong>Klaviyo Sunset:</strong> Coordinated shutdown and data archival</li>
+                        <li><strong>30-Day Support:</strong> Dedicated support channel, weekly reviews, optimization</li>
+                        <li><strong>Team Training:</strong> Complete knowledge transfer and documentation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="content-section" id="timeline">
+                <h2 class="section-title">⏰ 3-Week Accelerated Timeline</h2>
+
+                <div class="highlight-box">
+                    <h3>⚡ Fast-Track Implementation</h3>
+                    <p style="font-size: 1.1rem;">Aggressive 3-week schedule with parallel processing and extended team hours to meet your urgent migration needs.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>📅 Week 1: Foundation & Critical Setup (Days 1-7)</h4>
+                        <ul>
+                            <li><strong>Days 1-3:</strong> Rapid Klaviyo audit (focus on critical 5-7 flows)</li>
+                            <li><strong>Days 4-5:</strong> Customer.io platform setup, SMS provisioning</li>
+                            <li><strong>Days 4-7:</strong> Domain warming initiation (runs parallel)</li>
+                            <li><strong>Days 5-7:</strong> WooCommerce webhook configuration</li>
+                            <li><strong>Days 6-7:</strong> Initial contact migration begins (600K priority contacts)</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> Infrastructure ready, domain warming started, priority contacts migrating
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📅 Week 2: Critical Campaign Launch (Days 8-14)</h4>
+                        <ul>
+                            <li><strong>Days 8-9:</strong> Complete 600K contact migration</li>
+                            <li><strong>Days 8-14:</strong> Recreate 5-7 most critical flows (welcome, abandoned donation, rally launches)</li>
+                            <li><strong>Days 10-14:</strong> Revenue attribution foundation (UTM + Goal tracking setup)</li>
+                            <li><strong>Days 10-14:</strong> Domain warming continues (compressed 10-14 day schedule)</li>
+                            <li><strong>Days 12-14:</strong> Critical flow testing and validation</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> Critical campaigns live, 600K contacts active, revenue tracking functional
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📅 Week 3: Complete Migration & Launch (Days 15-21)</h4>
+                        <ul>
+                            <li><strong>Days 15-16:</strong> Remaining 400K contact migration</li>
+                            <li><strong>Days 15-18:</strong> Complete all 17 flows (10 additional flows)</li>
+                            <li><strong>Days 16-17:</strong> All form integrations completion (9+ platforms)</li>
+                            <li><strong>Days 17-19:</strong> Full revenue attribution (Data Warehouse sync, complete UTM deployment)</li>
+                            <li><strong>Days 18-19:</strong> Comprehensive end-to-end testing</li>
+                            <li><strong>Days 20-21:</strong> Phased rollout (25% → 50% → 75% → 100%)</li>
+                            <li><strong>Day 21:</strong> Klaviyo sunset and final validation</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> 100% migration complete, all systems operational, Klaviyo retired
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📅 Post-Launch: 30-Day Support (Days 22+)</h4>
+                        <ul>
+                            <li>Dedicated support channel and real-time monitoring</li>
+                            <li>Weekly performance reviews and optimization</li>
+                            <li>A/B testing and continuous improvement</li>
+                            <li>Team training and complete knowledge transfer</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> Team fully trained, optimal performance achieved
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>⚡ Accelerated Delivery Strategy:</strong> We use parallel processing, extended team hours, and priority frameworks to deliver critical campaigns by Week 2 while completing full migration by Week 3. Daily standups ensure rapid issue resolution.
+                </div>
+            </div>
+
+            <!-- Budget Section -->
+            <div class="content-section" id="budget">
+                <h2 class="section-title">💰 Investment & Budget</h2>
+
+                <div class="price-highlight">
+                    💎 Total Investment: $20,000 USD
+                </div>
+
+                <div class="subsection-title">👥 Team & Resource Allocation</div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>👨‍💼 Senior Migration Strategist</h4>
+                       
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Project leadership, accelerated delivery coordination, stakeholder communication</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔧 Customer.io Technical Specialist</h4>
+                       
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Platform optimization, Goal Tracking, Data Warehouse sync, revenue attribution</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🛒 E-commerce Integration Expert</h4>
+                       
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">WooCommerce webhooks, custom event tracking, donation flows</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎨 Email & SMS Designer</h4>
+                       
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Template migration, mobile optimization, multichannel content</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📊 Data Migration Specialist</h4>
+                        
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">1M contact migration, data quality, custom attributes</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🧪 QA Engineer & Analyst</h4>
+                      
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Testing, validation, dashboard development</p>
+                    </div>
+                </div>
+
+                <div class="subsection-title">📦 What's Included</div>
+                <div class="phase-card">
+                    <ul>
+                        <li>✅ Complete platform migration (Klaviyo to Customer.io) in 3 weeks</li>
+                        <li>✅ All 17 flow recreation and enhancement</li>
+                        <li>✅ 1M contact migration (phased: 600K + 400K)</li>
+                        <li>✅ WooCommerce integration and webhook setup</li>
+                        <li>✅ Multiple form platform integrations (9+ platforms)</li>
+                        <li>✅ Compressed domain warming (10-14 days)</li>
+                        <li>✅ Revenue attribution implementation (UTM + Data Warehouse + Goal Tracking)</li>
+                        <li>✅ Custom KPI dashboard development</li>
+                        <li>✅ SMS setup and compliance management</li>
+                        <li>✅ Comprehensive testing and QA</li>
+                        <li>✅ Extended hours support during critical phases</li>
+                        <li>✅ 30-day post-launch support and optimization</li>
+                        <li>✅ Team training and comprehensive documentation</li>
+                    </ul>
+                </div>
+
+                <div class="subsection-title">💳 Payment Terms</div>
+                <div class="info-box">
+                    <p><strong>Flexible Options Available:</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li><strong>Option 1:</strong> 50% upfront, 50% upon completion</li>
+                        <li><strong>Option 2:</strong> Milestone-based (33% at start, 33% at Week 2, 34% at launch)</li>
+                        <li><strong>Option 3:</strong> Full payment upfront (available upon request)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Why Us Section -->
+            <div class="content-section" id="why-us">
+                <h2 class="section-title">⭐ Why OptiBlack</h2>
+
+                <div class="subsection-title">🏆 Proven Track Record</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-number">50+</span>
+                        <div>Platform Migrations</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">100%</span>
+                        <div>Success Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">0</span>
+                        <div>Downtime Incidents</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">24/7</span>
+                        <div>Critical Phase Support</div>
+                    </div>
+                </div>
+
+                <div class="subsection-title">💼 Specialized Expertise</div>
+                <div class="phase-card">
+                    <div class="phase-title">🛒 E-commerce & Donation Platforms</div>
+                    <ul>
+                        <li><strong>WooCommerce Specialists:</strong> Deep WordPress and WooCommerce integration experience</li>
+                        <li><strong>Fundraising Platform Knowledge:</strong> Understanding of donation flows and donor psychology</li>
+                        <li><strong>Revenue Attribution Masters:</strong> Complex attribution model implementation expertise</li>
+                        <li><strong>Multichannel Orchestration:</strong> Expert-level email and SMS coordination</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🎯 Customer.io Platform Mastery</div>
+                    <ul>
+                        <li><strong>Certified Partners:</strong> Official Customer.io training and certification</li>
+                        <li><strong>Early Adopter:</strong> Expertise with latest Goal Tracking capabilities</li>
+                        <li><strong>Data Warehouse Experts:</strong> Successfully implemented BI tool connections</li>
+                        <li><strong>API Integration Specialists:</strong> Custom development for unique business requirements</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">⚡ Accelerated Delivery Expertise</div>
+                    <ul>
+                        <li><strong>Rapid Migration Specialists:</strong> Experienced in fast-track 3-week implementations</li>
+                        <li><strong>Parallel Processing:</strong> Multiple workstreams running simultaneously</li>
+                        <li><strong>Extended Support:</strong> Team available for extended hours during critical phases</li>
+                        <li><strong>Priority Frameworks:</strong> Expert at identifying and delivering critical features first</li>
+                    </ul>
+                </div>
+
+                <div class="subsection-title">📈 Expected Results</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-number">15-25%</span>
+                        <div>Email Engagement Increase</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">20-30%</span>
+                        <div>Donation Conversion Improvement</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">30-40%</span>
+                        <div>Revenue Attribution Accuracy</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">95%+</span>
+                        <div>Email Deliverability Rate</div>
+                    </div>
+                </div>
+
+                <div class="subsection-title">🛡️ Risk Mitigation</div>
+                <ul>
+                    <li><strong>Zero Downtime Guarantee:</strong> Seamless transition with no service interruption</li>
+                    <li><strong>Data Integrity Assurance:</strong> 100% data accuracy with comprehensive validation</li>
+                    <li><strong>Rollback Capabilities:</strong> Complete contingency planning for any scenario</li>
+                    <li><strong>24/7 Critical Phase Support:</strong> Round-the-clock availability during migration</li>
+                    <li><strong>Daily Monitoring:</strong> Real-time performance tracking throughout process</li>
+                </ul>
+            </div>
+
+            <!-- Next Steps Section -->
+            <div class="content-section" id="next-steps">
+                <h2 class="section-title">✅ Next Steps</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1️⃣ Proposal Review & Approval</h4>
+                        <p>Alltroo team reviews proposal and provides approval to proceed</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2️⃣ Rapid Kickoff (Within 24-48 Hours)</h4>
+                        <p>Schedule immediate project kickoff meeting and team introductions</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>3️⃣ Access Provisioning</h4>
+                        <p>Provide necessary access for Day 1 start:</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>Klaviyo admin access</li>
+                            <li>WooCommerce/WordPress admin access</li>
+                            <li>Domain DNS access (for SPF/DKIM/DMARC)</li>
+                            <li>Analytics tools (Google Analytics, etc.)</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>4️⃣ Day 1: Discovery Begins</h4>
+                        <p>Rapid audit and Customer.io environment setup starts immediately</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>🚀 Ready to Start Your 3-Week Migration?</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem;">Transform Alltroo's donor engagement infrastructure and unlock Customer.io's advanced capabilities</p>
+                    <p style="font-size: 1.1rem;">⏰ 3 Weeks • 💰 $20,000 • 🛡️ Zero Downtime</p>
+                    <button class="cta-button">Let's Grow the Game of Giving Together!</button>
+                </div>
+
+                <div class="subsection-title">📞 Contact Information</div>
+                <div class="highlight-box">
+                    <h4>OptiBlack Migration Team</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>👨‍💼 <strong>Project Leadership:</strong> Ready for immediate kickoff discussion</li>
+                        <li>🔧 <strong>Technical Team:</strong> Available for same-day discovery and rapid implementation</li>
+                        <li>📊 <strong>E-commerce Specialists:</strong> WooCommerce and donation platform experts</li>
+                        <li>⏰ <strong>Timeline Commitment:</strong> 3-week accelerated delivery guarantee</li>
+                        <li>📞 <strong>24/7 Support:</strong> Available during critical migration phases</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; font-style: italic; color: #666; margin: 2rem 0; font-size: 1.1rem;">
+                    <p><strong>"Growing the Game of Giving"</strong> starts with the right technology foundation.</p>
+                    <p style="margin-top: 1rem;">Let's transform your donor engagement together. 🚀</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId, clickedTab) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (clickedTab) {
+                clickedTab.classList.add('active');
+            } else {
+                const targetTab = document.querySelector(`[onclick*="${sectionId}"]`);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+            }
+            
+            const allTabs = document.querySelectorAll('.tab');
+            const activeIndex = Array.from(allTabs).findIndex(tab => tab.classList.contains('active'));
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                const progress = ((activeIndex + 1) / allTabs.length) * 100;
+                progressBar.style.width = progress + '%';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.metric-card, .feature-card, .phase-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 150);
+                });
+            });
+
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 30);
+            }
+
+            const numberObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        const text = entry.target.textContent;
+                        const number = parseFloat(text.replace(/[^\d.]/g, ''));
+                        if (!isNaN(number)) {
+                            entry.target.classList.add('animated');
+                            animateCounter(entry.target, number);
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('.metric-number').forEach(number => {
+                numberObserver.observe(number);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                const tabs = document.querySelectorAll('.tab');
+                const activeTab = document.querySelector('.tab.active');
+                const currentIndex = Array.from(tabs).indexOf(activeTab);
+                
+                if (e.key === 'ArrowRight' && currentIndex < tabs.length - 1) {
+                    const nextTab = tabs[currentIndex + 1];
+                    const sectionId = nextTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId, nextTab);
+                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    const prevTab = tabs[currentIndex - 1];
+                    const sectionId = prevTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId, prevTab);
+                }
+            });
+
+            function createProgressIndicator() {
+                const progressContainer = document.createElement('div');
+                progressContainer.className = 'progress-container';
+                progressContainer.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 4px;
+                    background: rgba(255,255,255,0.3);
+                    z-index: 1000;
+                `;
+                
+                const progressBar = document.createElement('div');
+                progressBar.className = 'progress-bar';
+                progressBar.style.cssText = `
+                    height: 100%;
+                    background: linear-gradient(90deg, #74b9ff, #0984e3);
+                    width: 0%;
+                    transition: width 0.3s ease;
+                `;
+                
+                progressContainer.appendChild(progressBar);
+                document.body.appendChild(progressContainer);
+                
+                progressBar.style.width = (1 / document.querySelectorAll('.tab').length) * 100 + '%';
+            }
+
+            createProgressIndicator();
+
+            function createFloatingButton() {
+                const fab = document.createElement('div');
+                fab.className = 'floating-button';
+                fab.innerHTML = '💬';
+                fab.style.cssText = `
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    width: 60px;
+                    height: 60px;
+                    background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 24px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 20px rgba(253, 121, 168, 0.4);
+                    transition: all 0.3s ease;
+                    z-index: 1000;
+                `;
+                
+                fab.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.boxShadow = '0 6px 25px rgba(253, 121, 168, 0.6)';
+                });
+                
+                fab.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = '0 4px 20px rgba(253, 121, 168, 0.4)';
+                });
+                
+                fab.addEventListener('click', function() {
+                    const nextStepsTab = document.querySelector('.tab[onclick*="next-steps"]');
+                    showSection('next-steps', nextStepsTab);
+                });
+                
+                document.body.appendChild(fab);
+            }
+
+            createFloatingButton();
+        });
+    </script>
+</body>
+</html>
